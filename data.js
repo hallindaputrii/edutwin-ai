@@ -11,6 +11,13 @@ const STUDENT = {
   semester: 5,
 };
 
+// Rata-rata angkatan (dummy) — dipakai untuk grafik perbandingan "Kamu vs Angkatan"
+const COHORT_AVERAGE = {
+  ip: 3.08,
+  kehadiran: 79,
+  label: "Rata-rata Angkatan TI Sem. 5",
+};
+
 // Setiap kelas: kehadiran (%), sks, nilaiMutu (grade point saat ini),
 // tugas & kuis untuk gambaran lebih detail, tren 4 minggu terakhir untuk sparkline.
 const CLASSES = [
@@ -22,7 +29,8 @@ const CLASSES = [
     kehadiran: 62,
     nilaiMutu: 2.0,
     status: "risk",
-    catatan: "2 tugas belum dikumpulkan & nilai kuis turun 2 minggu berturut-turut.",
+    catatan:
+      "2 tugas belum dikumpulkan & nilai kuis turun 2 minggu berturut-turut.",
     mono: "SD",
     icon: "tree",
     color: "#D9483A",
@@ -115,10 +123,10 @@ const CLASSES = [
 // Tren IP per semester (semester 5 = proyeksi berjalan)
 const IP_TREND = [
   { semester: "Sem 1", ip: 3.75 },
-  { semester: "Sem 2", ip: 3.60 },
+  { semester: "Sem 2", ip: 3.6 },
   { semester: "Sem 3", ip: 3.42 },
   { semester: "Sem 4", ip: 3.25 },
-  { semester: "Sem 5*", ip: 3.20 },
+  { semester: "Sem 5*", ip: 3.2 },
 ];
 
 const RECOMMENDATIONS = [
@@ -155,26 +163,60 @@ const KALIKA_QUICK_REPLIES = [
 
 const KALIKA_RULES = [
   {
-    keywords: ["halo", "hai", "hi ", "pagi", "siang", "malam", "assalamualaikum"],
-    reply: "Halo juga! Ada yang lagi kamu pikirin soal kuliah, atau mau lihat-lihat kondisi akademikmu dulu?",
+    keywords: [
+      "halo",
+      "hai",
+      "hi ",
+      "pagi",
+      "siang",
+      "malam",
+      "assalamualaikum",
+    ],
+    reply:
+      "Halo juga! Ada yang lagi kamu pikirin soal kuliah, atau mau lihat-lihat kondisi akademikmu dulu?",
   },
   {
     keywords: ["makasih", "terima kasih", "thanks", "thank you"],
-    reply: "Sama-sama! Aku selalu di sini kalau kamu butuh cerita atau cek kondisi akademik lagi 🙂",
+    reply:
+      "Sama-sama! Aku selalu di sini kalau kamu butuh cerita atau cek kondisi akademik lagi 🙂",
   },
   {
-    keywords: ["stres", "capek", "burnout", "cape", "lelah", "deadline", "overwhelmed"],
+    keywords: [
+      "stres",
+      "capek",
+      "burnout",
+      "cape",
+      "lelah",
+      "deadline",
+      "overwhelmed",
+    ],
     reply:
       "Wajar banget kalau lagi berat, apalagi Struktur Data & Algoritma kehadiranmu baru 62% dan ada 2 tugas yang belum kekirim — itu bisa jadi salah satu sumber tekanannya. Coba pecah jadi target kecil: hari ini fokus 1 tugas dulu aja, nggak perlu semua sekaligus.",
     action: { label: "Lihat detail Struktur Data →", target: "kelas" },
   },
   {
-    keywords: ["nyerah", "gak kuat", "ga kuat", "capek hidup", "give up", "menyerah"],
+    keywords: [
+      "nyerah",
+      "gak kuat",
+      "ga kuat",
+      "capek hidup",
+      "give up",
+      "menyerah",
+    ],
     reply:
       "Makasih udah mau cerita ini ke aku. Kalau rasanya udah berat banget sampai segitunya, penting buat ngobrol juga sama orang yang bisa bantu langsung — misalnya Layanan Konseling Mahasiswa di kampusmu atau orang terdekat yang kamu percaya. Aku tetap di sini kalau kamu mau lanjut cerita soal kuliahnya.",
   },
   {
-    keywords: ["ipk", "ip semester", " ip ", "ip aku", "ip turun", "ip normal", "nilai jelek", "anjlok"],
+    keywords: [
+      "ipk",
+      "ip semester",
+      " ip ",
+      "ip aku",
+      "ip turun",
+      "ip normal",
+      "nilai jelek",
+      "anjlok",
+    ],
     reply:
       "IP kamu memang tren-nya turun pelan-pelan: dari 3.75 di semester 1 jadi proyeksi 3.20 semester ini. Penyumbang terbesarnya kelihatan dari Struktur Data & Algoritma. Coba buka tab 'Tren IP & Simulasi' — kamu bisa lihat kalau nilai itu naik jadi B aja, proyeksi IP-mu bisa naik lumayan. Soal 'IP normal berapa', sebenarnya nggak ada angka baku — yang penting tren kamu ke arah naik, bukan angka sempurna.",
     action: { label: "Buka Tren IP & Simulasi →", target: "tren" },
@@ -207,4 +249,50 @@ const KALIKA_FALLBACK = [
   "Boleh cerita lebih detail? Biar aku bisa bantu kaitkan sama data akademikmu juga.",
   "Hmm, aku belum sepenuhnya nangkep maksudnya. Ini soal mata kuliah tertentu, jadwal, atau lebih ke perasaan capeknya?",
   "Coba ceritain dengan kata lain, atau pilih salah satu topik cepat di bawah ya.",
+];
+
+/* ---------------------------------------------------------
+   Tabel perbandingan — "Kenapa EduTwin AI?"
+   mark: "yes" | "no" | "partial"
+--------------------------------------------------------- */
+const COMPARISON = [
+  {
+    aspek: "Sumber data",
+    siakad: { mark: "partial", text: "Nilai akhir per semester" },
+    lms: { mark: "partial", text: "Materi & pengumpulan tugas" },
+    edutwin: {
+      mark: "yes",
+      text: "Nilai, kehadiran, tugas, kuis & aktivitas — real-time",
+    },
+  },
+  {
+    aspek: "Deteksi risiko akademik",
+    siakad: { mark: "no", text: "Baru terlihat saat nilai akhir keluar" },
+    lms: { mark: "no", text: "Tidak tersedia" },
+    edutwin: { mark: "yes", text: "Sejak pertengahan semester" },
+  },
+  {
+    aspek: "Alasan yang bisa dijelaskan (Explainable AI)",
+    siakad: { mark: "no", text: "Tidak ada" },
+    lms: { mark: "no", text: "Tidak ada" },
+    edutwin: { mark: "yes", text: "Alasan spesifik per mata kuliah" },
+  },
+  {
+    aspek: "Rekomendasi belajar",
+    siakad: { mark: "no", text: "Tidak ada" },
+    lms: { mark: "partial", text: "Generik, sama untuk semua" },
+    edutwin: { mark: "yes", text: "Personal, sesuai data individu" },
+  },
+  {
+    aspek: 'Simulasi "what-if" nilai',
+    siakad: { mark: "no", text: "Tidak ada" },
+    lms: { mark: "no", text: "Tidak ada" },
+    edutwin: { mark: "yes", text: "Proyeksi IP langsung dihitung" },
+  },
+  {
+    aspek: "Dashboard prioritas untuk dosen wali",
+    siakad: { mark: "no", text: "Harus cek satu-satu manual" },
+    lms: { mark: "no", text: "Tidak tersedia" },
+    edutwin: { mark: "yes", text: "Otomatis terurut berdasarkan risiko" },
+  },
 ];

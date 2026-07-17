@@ -11,12 +11,17 @@ let goToView = () => {}; // di-assign oleh initNavigation, dipakai lintas fungsi
 document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   renderHero();
+  renderCompare();
   renderClassPreview();
   initClassToolbar();
   renderClassFull();
   renderRecommendations();
-  drawLineChart(document.getElementById("ipChartMini"), IP_TREND, { compact: true });
-  drawLineChart(document.getElementById("ipChartFull"), IP_TREND, { compact: false });
+  drawLineChart(document.getElementById("ipChartMini"), IP_TREND, {
+    compact: true,
+  });
+  drawLineChart(document.getElementById("ipChartFull"), IP_TREND, {
+    compact: false,
+  });
   initSimulator();
   initChat();
 });
@@ -37,10 +42,13 @@ function initNavigation() {
     kelas: "Kelas Saya",
     tren: "Tren IP & Simulasi",
     chat: "Ngobrol dengan Kalika",
+    tentang: "Kenapa EduTwin AI?",
   };
 
   function goTo(target) {
-    views.forEach((v) => v.classList.toggle("is-active", v.id === `view-${target}`));
+    views.forEach((v) =>
+      v.classList.toggle("is-active", v.id === `view-${target}`),
+    );
     document.querySelectorAll(".nav__item").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.target === target);
     });
@@ -50,9 +58,13 @@ function initNavigation() {
   }
   goToView = goTo;
 
-  navItems.forEach((btn) => btn.addEventListener("click", () => goTo(btn.dataset.target)));
+  navItems.forEach((btn) =>
+    btn.addEventListener("click", () => goTo(btn.dataset.target)),
+  );
   openChatBtn.addEventListener("click", () => goTo("chat"));
-  menuToggle.addEventListener("click", () => sidebar.classList.toggle("is-open"));
+  menuToggle.addEventListener("click", () =>
+    sidebar.classList.toggle("is-open"),
+  );
 }
 
 /* ---------------------------------------------------------
@@ -71,14 +83,17 @@ function computeIP(classes) {
 
 function computeHealthScore(avgAttendance, ip) {
   const ipScaled = (ip / 4) * 100;
-  const goodRatio = CLASSES.filter((c) => c.status === "good").length / CLASSES.length;
+  const goodRatio =
+    CLASSES.filter((c) => c.status === "good").length / CLASSES.length;
   const score = 0.4 * avgAttendance + 0.4 * ipScaled + 0.2 * (goodRatio * 100);
   return Math.round(score);
 }
 
 function statusFromScore(score) {
-  if (score >= 85) return { label: "Kondisimu solid, terus pertahankan!", cls: "good" };
-  if (score >= 60) return { label: "Perlu perhatian di beberapa mata kuliah.", cls: "warn" };
+  if (score >= 85)
+    return { label: "Kondisimu solid, terus pertahankan!", cls: "good" };
+  if (score >= 60)
+    return { label: "Perlu perhatian di beberapa mata kuliah.", cls: "warn" };
   return { label: "Risiko tinggi — yuk cari bantuan lebih awal.", cls: "risk" };
 }
 
@@ -99,14 +114,19 @@ function renderHero() {
 
   const now = new Date();
   document.getElementById("heroUpdated").textContent =
-    "Diperbarui hari ini, " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    "Diperbarui hari ini, " +
+    now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 
   document.getElementById("statAttendance").textContent = `${avgAttendance}%`;
   document.getElementById("statIP").textContent = currentIP.toFixed(2);
 
   const delta = (currentIP - prevIP).toFixed(2);
   const deltaText =
-    delta < 0 ? `turun ${Math.abs(delta)} dari semester lalu` : delta > 0 ? `naik ${delta} dari semester lalu` : "sama seperti semester lalu";
+    delta < 0
+      ? `turun ${Math.abs(delta)} dari semester lalu`
+      : delta > 0
+        ? `naik ${delta} dari semester lalu`
+        : "sama seperti semester lalu";
   document.getElementById("statIPDelta").textContent = deltaText;
 
   document.getElementById("statRiskCount").textContent = riskCount;
@@ -126,9 +146,66 @@ function animateNumber(el, target) {
 }
 
 /* ---------------------------------------------------------
+   COMPARE — "Kamu vs Rata-rata Angkatan"
+--------------------------------------------------------- */
+function renderCompare() {
+  const grid = document.getElementById("compareGrid");
+  if (!grid) return;
+
+  const currentIP = computeIP(CLASSES);
+  const avgAttendance = computeAverageAttendance();
+
+  const ipMax = 4.0;
+  const attMax = 100;
+
+  grid.innerHTML = `
+    <div class="compare-item">
+      <p class="compare-item__label">IP Semester Ini</p>
+      <div class="compare-bars">
+        <div class="compare-bar-row">
+          <span class="compare-bar-row__tag">Kamu</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-fill--you" style="width:0%" data-final="${(currentIP / ipMax) * 100}"></div></div>
+          <span class="compare-bar-row__value">${currentIP.toFixed(2)}</span>
+        </div>
+        <div class="compare-bar-row">
+          <span class="compare-bar-row__tag">Angkatan</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-fill--cohort" style="width:0%" data-final="${(COHORT_AVERAGE.ip / ipMax) * 100}"></div></div>
+          <span class="compare-bar-row__value">${COHORT_AVERAGE.ip.toFixed(2)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="compare-item">
+      <p class="compare-item__label">Rata-rata Kehadiran</p>
+      <div class="compare-bars">
+        <div class="compare-bar-row">
+          <span class="compare-bar-row__tag">Kamu</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-fill--you" style="width:0%" data-final="${(avgAttendance / attMax) * 100}"></div></div>
+          <span class="compare-bar-row__value">${avgAttendance}%</span>
+        </div>
+        <div class="compare-bar-row">
+          <span class="compare-bar-row__tag">Angkatan</span>
+          <div class="compare-bar-track"><div class="compare-bar-fill compare-bar-fill--cohort" style="width:0%" data-final="${(COHORT_AVERAGE.kehadiran / attMax) * 100}"></div></div>
+          <span class="compare-bar-row__value">${COHORT_AVERAGE.kehadiran}%</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  requestAnimationFrame(() => {
+    grid.querySelectorAll(".compare-bar-fill").forEach((el) => {
+      el.style.width = `${el.dataset.final}%`;
+    });
+  });
+}
+
+/* ---------------------------------------------------------
    CLASS CARDS
 --------------------------------------------------------- */
-const STATUS_LABEL = { good: "Aman", warn: "Perlu Perhatian", risk: "Risiko Tinggi" };
+const STATUS_LABEL = {
+  good: "Aman",
+  warn: "Perlu Perhatian",
+  risk: "Risiko Tinggi",
+};
 
 function classCardHTML(c, gridPrefix) {
   const maxTren = Math.max(...c.tren);
@@ -142,7 +219,7 @@ function classCardHTML(c, gridPrefix) {
     .join("");
 
   return `
-    <article class="class-card" id="card-${gridPrefix}-${c.id}" data-course="${c.id}">
+    <article class="class-card" id="card-${gridPrefix}-${c.id}" data-course="${c.id}" style="--accent-color:${c.color}">
       <div class="class-card__top">
         <div class="class-card__icon" style="background:${c.color}">
           <span class="class-card__icon-glyph icon-${c.icon}"></span>
@@ -192,7 +269,10 @@ function renderClassPreview() {
     const order = { risk: 0, warn: 1, good: 2 };
     return order[a.status] - order[b.status];
   });
-  preview.innerHTML = sorted.slice(0, 3).map((c) => classCardHTML(c, "preview")).join("");
+  preview.innerHTML = sorted
+    .slice(0, 3)
+    .map((c) => classCardHTML(c, "preview"))
+    .join("");
   attachClassCardEvents(preview);
 }
 
@@ -202,7 +282,9 @@ function renderClassFull() {
 
   const filtered = CLASSES.filter((c) => {
     const matchesFilter = classFilter === "semua" || c.status === classFilter;
-    const matchesSearch = c.nama.toLowerCase().includes(classSearch.toLowerCase());
+    const matchesSearch = c.nama
+      .toLowerCase()
+      .includes(classSearch.toLowerCase());
     return matchesFilter && matchesSearch;
   });
 
@@ -259,7 +341,7 @@ function renderRecommendations() {
     <li class="reco-item">
       <span class="reco-item__dot"></span>
       <div class="reco-item__text"><b>${r.title}</b>${r.text}</div>
-    </li>`
+    </li>`,
   ).join("");
 }
 
@@ -277,11 +359,16 @@ function drawLineChart(svg, data, { compact }) {
   const max = Math.max(...values) + 0.15;
 
   const stepX = (width - padX * 2) / (data.length - 1);
-  const scaleY = (v) => height - padY - ((v - min) / (max - min)) * (height - padY * 2);
+  const scaleY = (v) =>
+    height - padY - ((v - min) / (max - min)) * (height - padY * 2);
   const points = data.map((d, i) => [padX + i * stepX, scaleY(d.ip)]);
 
-  const linePath = points.map((p, i) => (i === 0 ? `M${p[0]},${p[1]}` : `L${p[0]},${p[1]}`)).join(" ");
-  const areaPath = linePath + ` L${points[points.length - 1][0]},${height - padY} L${points[0][0]},${height - padY} Z`;
+  const linePath = points
+    .map((p, i) => (i === 0 ? `M${p[0]},${p[1]}` : `L${p[0]},${p[1]}`))
+    .join(" ");
+  const areaPath =
+    linePath +
+    ` L${points[points.length - 1][0]},${height - padY} L${points[0][0]},${height - padY} Z`;
 
   let svgContent = `
     <defs>
@@ -323,14 +410,20 @@ function initSimulator() {
     const newGrade = parseFloat(select.value);
     const target = CLASSES.find((c) => c.id === "struktur-data");
     const totalSKS = CLASSES.reduce((sum, c) => sum + c.sks, 0);
-    const weightedWithout = CLASSES.reduce((sum, c) => (c.id === target.id ? sum : sum + c.sks * c.nilaiMutu), 0);
+    const weightedWithout = CLASSES.reduce(
+      (sum, c) => (c.id === target.id ? sum : sum + c.sks * c.nilaiMutu),
+      0,
+    );
     const projected = (weightedWithout + target.sks * newGrade) / totalSKS;
 
     projectedEl.textContent = projected.toFixed(2);
     const diff = projected - baseline;
-    if (diff > 0.001) hintEl.textContent = `Kalau nilainya jadi segini, proyeksi IP kamu naik ${diff.toFixed(2)} poin dari sekarang. Lumayan, kan?`;
-    else if (diff < -0.001) hintEl.textContent = `Proyeksi IP kamu turun ${Math.abs(diff).toFixed(2)} poin dari sekarang.`;
-    else hintEl.textContent = "Ini nilai yang sama dengan kondisi kamu saat ini.";
+    if (diff > 0.001)
+      hintEl.textContent = `Kalau nilainya jadi segini, proyeksi IP kamu naik ${diff.toFixed(2)} poin dari sekarang. Lumayan, kan?`;
+    else if (diff < -0.001)
+      hintEl.textContent = `Proyeksi IP kamu turun ${Math.abs(diff).toFixed(2)} poin dari sekarang.`;
+    else
+      hintEl.textContent = "Ini nilai yang sama dengan kondisi kamu saat ini.";
   }
 
   select.addEventListener("change", update);
@@ -352,7 +445,10 @@ function initChat() {
   let introShown = false;
 
   function timeNow() {
-    return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    return new Date().toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   }
 
   function addMessage(text, from, action) {
@@ -404,7 +500,8 @@ function initChat() {
     }
     let idx = Math.floor(Math.random() * KALIKA_FALLBACK.length);
     if (KALIKA_FALLBACK.length > 1) {
-      while (idx === lastFallbackIndex) idx = Math.floor(Math.random() * KALIKA_FALLBACK.length);
+      while (idx === lastFallbackIndex)
+        idx = Math.floor(Math.random() * KALIKA_FALLBACK.length);
     }
     lastFallbackIndex = idx;
     return { text: KALIKA_FALLBACK[idx] };
@@ -463,7 +560,10 @@ function initChat() {
         warn: `${course.nama} perlu perhatian karena kehadiran ${course.kehadiran}% dan rata-rata kuis ${course.kuis} mulai menurun. ${course.catatan}`,
         good: `${course.nama} kondisinya aman kok — kehadiran ${course.kehadiran}%, tugas ${course.tugas.terkumpul}/${course.tugas.total} lengkap, rata-rata kuis ${course.kuis}. ${course.catatan}`,
       };
-      showTypingThenReply(reasonMap[course.status], { label: "Lihat semua kelas →", target: "kelas" });
+      showTypingThenReply(reasonMap[course.status], {
+        label: "Lihat semua kelas →",
+        target: "kelas",
+      });
     }, introDelay);
   };
 }

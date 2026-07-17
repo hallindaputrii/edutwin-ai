@@ -1,250 +1,343 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EduTwin AI — Ruang Akademikmu</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTwin AI — Ruang Akademikmu</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-<link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-<div class="app">
+  <div class="app">
 
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="twin-ring twin-ring--brand" aria-hidden="true">
-        <div class="twin-ring__arc twin-ring__arc--self"></div>
-        <div class="twin-ring__arc twin-ring__arc--twin"></div>
-        <div class="twin-ring__core"></div>
-      </div>
-      <div class="brand__text">
-        <span class="brand__name">EduTwin AI</span>
-        <span class="brand__tag">Kembaran digitalmu</span>
-      </div>
-    </div>
-
-    <div class="student-chip">
-      <div class="student-chip__avatar">NP</div>
-      <div>
-        <p class="student-chip__name">Nadira Putri R.</p>
-        <p class="student-chip__meta">Teknik Informatika · Sem. 5</p>
-      </div>
-    </div>
-
-    <nav class="nav" aria-label="Navigasi utama">
-      <button class="nav__item is-active" data-target="ringkasan">
-        <span class="nav__icon" data-icon="home"></span> Ringkasan
-      </button>
-      <button class="nav__item" data-target="kelas">
-        <span class="nav__icon" data-icon="grid"></span> Kelas Saya
-      </button>
-      <button class="nav__item" data-target="tren">
-        <span class="nav__icon" data-icon="chart"></span> Tren IP &amp; Simulasi
-      </button>
-      <button class="nav__item" data-target="chat">
-        <span class="nav__icon" data-icon="chat"></span> Ngobrol dengan Kalika
-        <span class="badge-ai">AI</span>
-      </button>
-    </nav>
-
-    <div class="sidebar__footer">
-      <p>Prototipe LIDM 2026 · Divisi ITDP</p>
-    </div>
-  </aside>
-
-  <!-- ============ MAIN ============ -->
-  <main class="main">
-
-    <!-- Top bar (mobile nav + kalika shortcut) -->
-    <header class="topbar">
-      <button class="topbar__menu" id="menuToggle" aria-label="Buka menu">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="topbar__title" id="topbarTitle">Ringkasan</div>
-      <button class="topbar__kalika" id="openChatBtn">
-        <span class="twin-ring twin-ring--mini" aria-hidden="true">
-          <span class="twin-ring__arc twin-ring__arc--self"></span>
-          <span class="twin-ring__arc twin-ring__arc--twin"></span>
-        </span>
-        Curhat ke Kalika
-      </button>
-    </header>
-
-    <!-- ============ SECTION: RINGKASAN ============ -->
-    <section class="view is-active" id="view-ringkasan">
-      <div class="view__head">
-        <h1 class="greeting">Halo, Nadira <span class="wave">👋</span></h1>
-        <p class="subcopy">Rabu, 15 Juli — ini kondisi akademikmu minggu ini, menurut kembaran digitalmu.</p>
-      </div>
-
-      <div class="hero-card">
-        <div class="hero-card__ring">
-          <div class="twin-ring twin-ring--hero" id="heroRing">
-            <div class="twin-ring__arc twin-ring__arc--self"></div>
-            <div class="twin-ring__arc twin-ring__arc--twin"></div>
-            <div class="twin-ring__core">
-              <span class="twin-ring__score" id="heroScore">0</span>
-              <span class="twin-ring__scoreLabel">/100</span>
-            </div>
-          </div>
-          <p class="hero-card__ringCaption"><span class="live-dot"></span>Skor Kesehatan Akademik</p>
-          <p class="hero-card__ringStatus" id="heroStatus">Menghitung…</p>
-          <p class="hero-card__updated" id="heroUpdated">Diperbarui otomatis</p>
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="twin-ring twin-ring--brand" aria-hidden="true">
+          <div class="twin-ring__arc twin-ring__arc--self"></div>
+          <div class="twin-ring__arc twin-ring__arc--twin"></div>
+          <div class="twin-ring__core"></div>
         </div>
-
-        <div class="hero-card__stats">
-          <div class="stat">
-            <span class="stat__label">Rata-rata Kehadiran</span>
-            <span class="stat__value" id="statAttendance">–%</span>
-            <span class="stat__note">dari 6 mata kuliah semester ini</span>
-          </div>
-          <div class="stat">
-            <span class="stat__label">IP Semester Berjalan</span>
-            <span class="stat__value" id="statIP">–</span>
-            <span class="stat__note" id="statIPDelta">dibanding semester lalu</span>
-          </div>
-          <div class="stat stat--risk">
-            <span class="stat__label">Mata Kuliah Perlu Perhatian</span>
-            <span class="stat__value" id="statRiskCount">–</span>
-            <span class="stat__note">segera cek tab Kelas Saya</span>
-          </div>
+        <div class="brand__text">
+          <span class="brand__name">EduTwin AI</span>
+          <span class="brand__tag">Kembaran digitalmu</span>
         </div>
       </div>
 
-      <div class="section-row">
-        <div class="section-row__head">
-          <h2>Kelas Saya</h2>
-          <button class="link-btn" data-target="kelas">Lihat semua →</button>
-        </div>
-        <div class="class-grid" id="classGridPreview"></div>
-      </div>
-
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel__head">
-            <h2>Tren IP per Semester</h2>
-          </div>
-          <div class="panel__body">
-            <svg id="ipChartMini" viewBox="0 0 480 200" class="ip-chart" aria-label="Grafik tren IP per semester"></svg>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel__head">
-            <h2>Rekomendasi Buat Kamu</h2>
-          </div>
-          <ul class="reco-list" id="recoList"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTION: KELAS SAYA ============ -->
-    <section class="view" id="view-kelas">
-      <div class="view__head">
-        <h1>Kelas Saya</h1>
-        <p class="subcopy">Detail kehadiran, tugas, dan status risiko tiap mata kuliah semester ini. Klik "Lihat tren" untuk detail lebih lanjut.</p>
-      </div>
-
-      <div class="toolbar">
-        <input type="text" id="classSearch" class="toolbar__search" placeholder="Cari mata kuliah…" />
-        <div class="toolbar__filters" id="classFilterChips">
-          <button class="filter-chip is-active" data-status="semua">Semua</button>
-          <button class="filter-chip" data-status="risk">Risiko Tinggi</button>
-          <button class="filter-chip" data-status="warn">Perlu Perhatian</button>
-          <button class="filter-chip" data-status="good">Aman</button>
+      <div class="student-chip">
+        <div class="student-chip__avatar">NP</div>
+        <div>
+          <p class="student-chip__name">Nadira Putri R.</p>
+          <p class="student-chip__meta">Teknik Informatika · Sem. 5</p>
         </div>
       </div>
 
-      <div class="class-grid class-grid--full" id="classGridFull"></div>
-      <p class="empty-state" id="classEmptyState" hidden>Nggak ada mata kuliah yang cocok dengan pencarian/filter ini.</p>
-    </section>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav__item is-active" data-target="ringkasan">
+          <span class="nav__icon" data-icon="home"></span> Ringkasan
+        </button>
+        <button class="nav__item" data-target="kelas">
+          <span class="nav__icon" data-icon="grid"></span> Kelas Saya
+        </button>
+        <button class="nav__item" data-target="tren">
+          <span class="nav__icon" data-icon="chart"></span> Tren IP &amp; Simulasi
+        </button>
+        <button class="nav__item" data-target="chat">
+          <span class="nav__icon" data-icon="chat"></span> Ngobrol dengan Kalika
+          <span class="badge-ai">AI</span>
+        </button>
+        <button class="nav__item" data-target="tentang">
+          <span class="nav__icon" data-icon="spark"></span> Kenapa EduTwin AI?
+        </button>
+      </nav>
 
-    <!-- ============ SECTION: TREN & SIMULASI ============ -->
-    <section class="view" id="view-tren">
-      <div class="view__head">
-        <h1>Tren IP &amp; Simulasi What-If</h1>
-        <p class="subcopy">Lihat perjalanan IP-mu, lalu coba simulasikan kalau nilai salah satu mata kuliah berubah.</p>
+      <div class="sidebar__footer">
+        <p>Prototipe LIDM 2026 · Divisi ITDP</p>
       </div>
+    </aside>
 
-      <div class="panel">
-        <div class="panel__head"><h2>Perjalanan IP-mu</h2></div>
-        <div class="panel__body">
-          <svg id="ipChartFull" viewBox="0 0 700 260" class="ip-chart ip-chart--full" aria-label="Grafik tren IP per semester penuh"></svg>
-        </div>
-      </div>
+    <!-- ============ MAIN ============ -->
+    <main class="main">
 
-      <div class="panel panel--simulate">
-        <div class="panel__head">
-          <h2>Simulasi What-If</h2>
-          <p class="panel__desc">Pilih nilai baru untuk <strong>Struktur Data &amp; Algoritma</strong> dan lihat proyeksi IP semester ini berubah.</p>
-        </div>
-        <div class="simulate">
-          <label for="gradeSelect" class="simulate__label">Kalau nilai Struktur Data &amp; Algoritma jadi:</label>
-          <select id="gradeSelect" class="simulate__select">
-            <option value="2.0">C (2.0) — nilai saat ini</option>
-            <option value="2.3">C+ (2.3)</option>
-            <option value="2.7">B- (2.7)</option>
-            <option value="3.0" selected>B (3.0)</option>
-            <option value="3.3">B+ (3.3)</option>
-            <option value="3.7">A- (3.7)</option>
-            <option value="4.0">A (4.0)</option>
-          </select>
-
-          <div class="simulate__result">
-            <div class="simulate__box">
-              <span class="simulate__boxLabel">IP Sekarang</span>
-              <span class="simulate__boxValue" id="simCurrent">3.20</span>
-            </div>
-            <div class="simulate__arrow">→</div>
-            <div class="simulate__box simulate__box--highlight">
-              <span class="simulate__boxLabel">Proyeksi IP</span>
-              <span class="simulate__boxValue" id="simProjected">3.20</span>
-            </div>
-          </div>
-          <p class="simulate__hint" id="simHint">Coba ganti nilainya di atas untuk melihat proyeksinya.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SECTION: CHAT / KALIKA ============ -->
-    <section class="view" id="view-chat">
-      <div class="chat-shell">
-        <div class="chat-header">
-          <div class="twin-ring twin-ring--mini" aria-hidden="true">
+      <!-- Top bar (mobile nav + kalika shortcut) -->
+      <header class="topbar">
+        <button class="topbar__menu" id="menuToggle" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar__title" id="topbarTitle">Ringkasan</div>
+        <button class="topbar__kalika" id="openChatBtn">
+          <span class="twin-ring twin-ring--mini" aria-hidden="true">
             <span class="twin-ring__arc twin-ring__arc--self"></span>
             <span class="twin-ring__arc twin-ring__arc--twin"></span>
+          </span>
+          Curhat ke Kalika
+        </button>
+      </header>
+
+      <!-- ============ SECTION: RINGKASAN ============ -->
+      <section class="view is-active" id="view-ringkasan">
+        <div class="view__head">
+          <h1 class="greeting">Halo, Nadira <span class="wave">👋</span></h1>
+          <p class="subcopy">Rabu, 15 Juli — ini kondisi akademikmu minggu ini, menurut kembaran digitalmu.</p>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card__ring">
+            <div class="twin-ring twin-ring--hero" id="heroRing">
+              <div class="twin-ring__arc twin-ring__arc--self"></div>
+              <div class="twin-ring__arc twin-ring__arc--twin"></div>
+              <div class="twin-ring__core">
+                <span class="twin-ring__score" id="heroScore">0</span>
+                <span class="twin-ring__scoreLabel">/100</span>
+              </div>
+            </div>
+            <p class="hero-card__ringCaption"><span class="live-dot"></span>Skor Kesehatan Akademik</p>
+            <p class="hero-card__ringStatus" id="heroStatus">Menghitung…</p>
+            <p class="hero-card__updated" id="heroUpdated">Diperbarui otomatis</p>
           </div>
-          <div>
-            <p class="chat-header__name">Kalika</p>
-            <p class="chat-header__status">Kembaran digitalmu · siap dengerin</p>
+
+          <div class="hero-card__stats">
+            <div class="stat">
+              <span class="stat__label">Rata-rata Kehadiran</span>
+              <span class="stat__value" id="statAttendance">–%</span>
+              <span class="stat__note">dari 6 mata kuliah semester ini</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">IP Semester Berjalan</span>
+              <span class="stat__value" id="statIP">–</span>
+              <span class="stat__note" id="statIPDelta">dibanding semester lalu</span>
+            </div>
+            <div class="stat stat--risk">
+              <span class="stat__label">Mata Kuliah Perlu Perhatian</span>
+              <span class="stat__value" id="statRiskCount">–</span>
+              <span class="stat__note">segera cek tab Kelas Saya</span>
+            </div>
           </div>
         </div>
 
-        <div class="chat-window" id="chatWindow"></div>
+        <div class="compare-panel">
+          <div class="compare-panel__head">
+            <div>
+              <h2>Kamu vs Rata-rata Angkatan</h2>
+              <p class="compare-panel__desc">Dibandingkan dengan mahasiswa Teknik Informatika semester 5 lainnya (data
+                agregat, anonim).</p>
+            </div>
+            <div class="compare-legend">
+              <span class="compare-legend__item"><span class="compare-legend__dot"
+                  style="background:#FF7A59"></span>Kamu</span>
+              <span class="compare-legend__item"><span class="compare-legend__dot"
+                  style="background:#12B3A8"></span>Rata-rata Angkatan</span>
+            </div>
+          </div>
+          <div class="compare-grid" id="compareGrid"></div>
+        </div>
 
-        <div class="chat-quickreplies" id="chatQuickReplies"></div>
+        <div class="section-row">
+          <div class="section-row__head">
+            <h2>Kelas Saya</h2>
+            <button class="link-btn" data-target="kelas">Lihat semua →</button>
+          </div>
+          <div class="class-grid" id="classGridPreview"></div>
+        </div>
 
-        <form class="chat-inputbar" id="chatForm">
-          <input type="text" id="chatInput" placeholder="Ketik ceritamu di sini…" autocomplete="off" />
-          <button type="submit" aria-label="Kirim">Kirim</button>
-        </form>
-        <p class="chat-disclaimer">
-          Kalika adalah asisten AI prototipe untuk membantu refleksi belajar, bukan pengganti konseling profesional.
-          Kalau kamu butuh dukungan lebih lanjut, hubungi Layanan Konseling Mahasiswa di kampusmu.
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Tren IP per Semester</h2>
+            </div>
+            <div class="panel__body">
+              <svg id="ipChartMini" viewBox="0 0 480 200" class="ip-chart"
+                aria-label="Grafik tren IP per semester"></svg>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2>Rekomendasi Buat Kamu</h2>
+            </div>
+            <ul class="reco-list" id="recoList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION: KELAS SAYA ============ -->
+      <section class="view" id="view-kelas">
+        <div class="view__head">
+          <h1>Kelas Saya</h1>
+          <p class="subcopy">Detail kehadiran, tugas, dan status risiko tiap mata kuliah semester ini. Klik "Lihat tren"
+            untuk detail lebih lanjut.</p>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="classSearch" class="toolbar__search" placeholder="Cari mata kuliah…" />
+          <div class="toolbar__filters" id="classFilterChips">
+            <button class="filter-chip is-active" data-status="semua">Semua</button>
+            <button class="filter-chip" data-status="risk">Risiko Tinggi</button>
+            <button class="filter-chip" data-status="warn">Perlu Perhatian</button>
+            <button class="filter-chip" data-status="good">Aman</button>
+          </div>
+        </div>
+
+        <div class="class-grid class-grid--full" id="classGridFull"></div>
+        <p class="empty-state" id="classEmptyState" hidden>Nggak ada mata kuliah yang cocok dengan pencarian/filter ini.
         </p>
-      </div>
-    </section>
+      </section>
 
-  </main>
-</div>
+      <!-- ============ SECTION: TREN & SIMULASI ============ -->
+      <section class="view" id="view-tren">
+        <div class="view__head">
+          <h1>Tren IP &amp; Simulasi What-If</h1>
+          <p class="subcopy">Lihat perjalanan IP-mu, lalu coba simulasikan kalau nilai salah satu mata kuliah berubah.
+          </p>
+        </div>
 
-<script src="data.js"></script>
-<script src="script.js"></script>
+        <div class="panel">
+          <div class="panel__head">
+            <h2>Perjalanan IP-mu</h2>
+          </div>
+          <div class="panel__body">
+            <svg id="ipChartFull" viewBox="0 0 700 260" class="ip-chart ip-chart--full"
+              aria-label="Grafik tren IP per semester penuh"></svg>
+          </div>
+        </div>
+
+        <div class="panel panel--simulate">
+          <div class="panel__head">
+            <h2>Simulasi What-If</h2>
+            <p class="panel__desc">Pilih nilai baru untuk <strong>Struktur Data &amp; Algoritma</strong> dan lihat
+              proyeksi IP semester ini berubah.</p>
+          </div>
+          <div class="simulate">
+            <label for="gradeSelect" class="simulate__label">Kalau nilai Struktur Data &amp; Algoritma jadi:</label>
+            <select id="gradeSelect" class="simulate__select">
+              <option value="2.0">C (2.0) — nilai saat ini</option>
+              <option value="2.3">C+ (2.3)</option>
+              <option value="2.7">B- (2.7)</option>
+              <option value="3.0" selected>B (3.0)</option>
+              <option value="3.3">B+ (3.3)</option>
+              <option value="3.7">A- (3.7)</option>
+              <option value="4.0">A (4.0)</option>
+            </select>
+
+            <div class="simulate__result">
+              <div class="simulate__box">
+                <span class="simulate__boxLabel">IP Sekarang</span>
+                <span class="simulate__boxValue" id="simCurrent">3.20</span>
+              </div>
+              <div class="simulate__arrow">→</div>
+              <div class="simulate__box simulate__box--highlight">
+                <span class="simulate__boxLabel">Proyeksi IP</span>
+                <span class="simulate__boxValue" id="simProjected">3.20</span>
+              </div>
+            </div>
+            <p class="simulate__hint" id="simHint">Coba ganti nilainya di atas untuk melihat proyeksinya.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECTION: CHAT / KALIKA ============ -->
+      <section class="view" id="view-chat">
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div class="twin-ring twin-ring--mini" aria-hidden="true">
+              <span class="twin-ring__arc twin-ring__arc--self"></span>
+              <span class="twin-ring__arc twin-ring__arc--twin"></span>
+            </div>
+            <div>
+              <p class="chat-header__name">Kalika</p>
+              <p class="chat-header__status">Kembaran digitalmu · siap dengerin</p>
+            </div>
+          </div>
+
+          <div class="chat-window" id="chatWindow"></div>
+
+          <div class="chat-quickreplies" id="chatQuickReplies"></div>
+
+          <form class="chat-inputbar" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ketik ceritamu di sini…" autocomplete="off" />
+            <button type="submit" aria-label="Kirim">Kirim</button>
+          </form>
+          <p class="chat-disclaimer">
+            Kalika adalah asisten AI prototipe untuk membantu refleksi belajar, bukan pengganti konseling profesional.
+            Kalau kamu butuh dukungan lebih lanjut, hubungi Layanan Konseling Mahasiswa di kampusmu.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ SECTION: KENAPA EDUTWIN AI ============ -->
+      <section class="view" id="view-tentang">
+        <div class="view__head">
+          <span class="kicker">Konsep: Digital Twin + Explainable AI</span>
+          <h1>Kenapa EduTwin AI?</h1>
+          <p class="subcopy">Bukan chatbot, bukan LMS baru. EduTwin AI memanfaatkan data akademik yang sudah kampusmu
+            punya, lalu mengubahnya jadi peringatan dini yang bisa dijelaskan.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card__icon feature-card__icon--self"><span class="icon-refresh"></span></div>
+            <p class="feature-card__title">Bukan laporan, tapi kembaran hidup</p>
+            <p class="feature-card__text">Profil akademikmu diperbarui otomatis dari kehadiran, tugas, kuis, dan
+              aktivitas LMS — bukan cuma rekap nilai yang muncul sekali di akhir semester.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon feature-card__icon--twin"><span class="icon-eye"></span></div>
+            <p class="feature-card__title">AI yang bisa dijelaskan</p>
+            <p class="feature-card__text">Setiap status risiko disertai alasan konkret — bukan angka misterius. Kamu
+              tahu persis apa yang bikin skormu turun, bukan sekadar diberitahu "kamu berisiko".</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon feature-card__icon--self"><span class="icon-target"></span></div>
+            <p class="feature-card__title">Rekomendasi buat kamu, bukan buat semua orang</p>
+            <p class="feature-card__text">Saran belajar dihitung dari datamu sendiri — mata kuliah mana, minggu
+              keberapa, kekurangan apa. Bukan tips generik yang sama untuk semua mahasiswa.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card__icon feature-card__icon--twin"><span class="icon-bell"></span></div>
+            <p class="feature-card__title">Dosen tahu duluan, bukan belakangan</p>
+            <p class="feature-card__text">Dosen wali melihat prioritas mahasiswa yang butuh perhatian sejak pertengahan
+              semester — bukan setelah nilai akhir keluar dan semua sudah terlambat.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h2>EduTwin AI dibanding sistem yang biasa kamu pakai</h2>
+            <p class="panel__desc">Perbandingan dengan portal akademik (SIAKAD) dan LMS umum seperti Moodle / Google
+              Classroom.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>SIAKAD / Portal Akademik</th>
+                  <th>LMS Umum <span class="th-sub">(Moodle, Google Classroom)</span></th>
+                  <th>EduTwin AI</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+          <p class="compare-footnote">Kombinasi Digital Twin + prediksi risiko + Explainable AI + rekomendasi personal
+            dalam satu sistem inilah yang membedakan EduTwin AI dari aplikasi akademik pada umumnya.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
