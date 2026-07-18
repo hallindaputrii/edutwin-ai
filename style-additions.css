@@ -1,0 +1,269 @@
+/* =========================================================
+   EduTwin AI — style-additions.css
+   CSS untuk fitur baru (v2). File ini BERDIRI SENDIRI:
+   cukup letakkan di folder yang sama dan sudah ter-link
+   dari index.html — tidak perlu mengubah style.css lama.
+   Menggunakan warna netral agar menyatu dengan tema apa pun;
+   silakan sesuaikan variabel di bawah dengan palet-mu.
+   ========================================================= */
+
+:root {
+  --xai-accent: #12b3a8;
+  --xai-ink: #131b33;
+  --xai-muted: #5b6478;
+  --xai-track: rgba(18, 179, 168, 0.14);
+  --xai-warn-bg: #fdf6ec;
+  --xai-warn-border: #e4a11b;
+}
+
+/* ---------- Panel "Kenapa skor ini?" ---------- */
+.score-explain__toggle {
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.score-explain {
+  margin-top: 14px;
+  padding: 18px 20px;
+}
+
+.score-explain__intro {
+  font-size: 0.88rem;
+  color: var(--xai-ink);
+  margin: 0 0 12px;
+}
+
+.explain-row {
+  margin-bottom: 10px;
+}
+
+.explain-row__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--xai-ink);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.explain-row__math {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--xai-muted);
+}
+
+.explain-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--xai-track);
+  overflow: hidden;
+}
+
+.explain-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--xai-accent);
+  transition: width 0.6s ease;
+}
+
+.score-explain__note {
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  color: var(--xai-muted);
+}
+
+/* ---------- Panel Peringatan Dini ---------- */
+.panel--warning {
+  margin-top: 14px;
+  border-left: 4px solid var(--xai-warn-border);
+  background: var(--xai-warn-bg);
+}
+
+.warn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 20px 16px;
+}
+
+.warn-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.warn-item:first-child {
+  border-top: none;
+}
+
+.warn-item__badge {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+}
+
+.warn-item__title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--xai-ink);
+}
+
+.warn-item__text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--xai-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Breakdown faktor di kartu kelas ---------- */
+.factor-list {
+  border: 1px dashed rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 6px 0 8px;
+}
+
+.factor-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--xai-muted);
+  padding: 3px 0;
+  flex-wrap: wrap;
+}
+
+.factor-row__label {
+  color: var(--xai-ink);
+}
+
+.factor-row__math {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.class-card__projection {
+  font-size: 0.76rem;
+  color: var(--xai-ink);
+  margin: 4px 0 10px;
+}
+
+/* ---------- Alasan pada rekomendasi ---------- */
+.reco-item__reason {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  color: var(--xai-muted);
+  font-style: italic;
+}
+
+/* ---------- Catatan ambang klasifikasi ---------- */
+.threshold-note {
+  font-size: 0.76rem;
+  color: var(--xai-muted);
+  background: var(--xai-track);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 10px 0 16px;
+  line-height: 1.5;
+}
+
+/* ---------- Simulator: dua select bertumpuk rapi ---------- */
+.simulate .simulate__select + .simulate__label {
+  margin-top: 14px;
+  display: block;
+}
+
+/* ================= v3: Kawal Studi additions ================= */
+
+/* Context ribbon (profil risiko) */
+.context-ribbon { margin: 0 0 14px; }
+.ctx-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctx-label { font-size: 0.78rem; color: var(--xai-muted); }
+.ctx-chip {
+  font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--xai-track); color: var(--xai-ink);
+}
+.ctx-chip--empty { opacity: 0.6; font-weight: 500; }
+.ctx-kip { margin: 8px 0 0; font-size: 0.8rem; padding: 8px 12px; border-radius: 10px; line-height: 1.5; }
+.ctx-kip--good { background: rgba(31,157,91,0.1); color: #14663c; }
+.ctx-kip--warn { background: rgba(228,161,27,0.12); color: #7a5407; }
+.ctx-kip--risk { background: rgba(217,72,58,0.1); color: #8f2118; }
+.ctx-beban { margin: 6px 0 0; font-size: 0.76rem; color: var(--xai-muted); }
+
+/* Profil & Data */
+.profile-form { padding: 0 20px 18px; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.pf-grid label, .edit-row label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--xai-muted); }
+.pf-grid input, .edit-row input {
+  padding: 8px 10px; border: 1px solid rgba(0,0,0,0.15); border-radius: 8px;
+  font: inherit; font-size: 0.85rem; color: var(--xai-ink);
+}
+.pf-section { font-size: 0.82rem; font-weight: 700; color: var(--xai-ink); margin: 14px 0 6px; }
+.pf-groups { display: grid; gap: 8px; margin-bottom: 14px; }
+.pf-check {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid rgba(0,0,0,0.1); border-radius: 10px;
+  font-size: 0.84rem; color: var(--xai-ink); cursor: pointer;
+}
+.pf-check input { margin-top: 3px; }
+.pf-check span { grid-column: 2; font-size: 0.72rem; color: var(--xai-muted); }
+.pf-check b { font-weight: 700; }
+.pf-save {
+  padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer;
+  background: var(--xai-accent); color: #fff; font: inherit; font-weight: 700; font-size: 0.85rem;
+}
+#fKipMinWrap[hidden] { display: none; }
+
+/* Editor data kelas */
+.class-editor { padding: 0 20px 16px; display: grid; gap: 10px; }
+.edit-row {
+  display: grid; grid-template-columns: 1.6fr repeat(3, 1fr) auto; gap: 10px; align-items: end;
+  padding: 10px 12px; border: 1px solid rgba(0,0,0,0.08); border-radius: 12px;
+}
+.edit-row__name { display: flex; flex-direction: column; font-size: 0.84rem; color: var(--xai-ink); }
+.edit-row__name span { font-size: 0.7rem; color: var(--xai-muted); }
+.edit-row__week {
+  padding: 8px 10px; border: 1px dashed var(--xai-accent); background: none; border-radius: 8px;
+  color: var(--xai-accent); font: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+@media (max-width: 720px) { .edit-row { grid-template-columns: 1fr 1fr; } .edit-row__name { grid-column: 1 / -1; } }
+
+/* Kelola database */
+.db-tools { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 20px; }
+.db-tools button, .db-import {
+  padding: 9px 14px; border: 1px solid rgba(0,0,0,0.15); background: #fff; border-radius: 10px;
+  font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--xai-ink); cursor: pointer;
+}
+.db-reset { color: #8f2118 !important; border-color: rgba(217,72,58,0.4) !important; }
+.db-note { padding: 10px 20px 16px; font-size: 0.74rem; color: var(--xai-muted); margin: 0; }
+
+/* Modal onboarding */
+.modal { position: fixed; inset: 0; background: rgba(19,27,51,0.55); display: grid; place-items: center; z-index: 60; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal__box { background: #fff; border-radius: 18px; padding: 24px; max-width: 460px; width: 100%; display: grid; gap: 10px; }
+.modal__box h2 { margin: 0; font-size: 1.15rem; color: var(--xai-ink); }
+.modal__box > p { margin: 0 0 4px; font-size: 0.84rem; color: var(--xai-muted); line-height: 1.5; }
+.modal__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.modal__skip { background: none; border: none; font: inherit; font-size: 0.8rem; color: var(--xai-muted); cursor: pointer; }
+.modal__go {
+  padding: 10px 16px; border: none; border-radius: 10px; background: var(--xai-accent);
+  color: #fff; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+}
+
+/* Toast */
+.flash {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: var(--xai-ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 0.8rem; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 70;
+}
+.flash.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.flash--error { background: #8f2118; }

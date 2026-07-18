@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kawal Studi — Pendampingan Akademik Berbasis AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style-additions.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="twin-ring twin-ring--brand" aria-hidden="true">
+        <div class="twin-ring__arc twin-ring__arc--self"></div>
+        <div class="twin-ring__arc twin-ring__arc--twin"></div>
+        <div class="twin-ring__core"></div>
+      </div>
+      <div class="brand__text">
+        <span class="brand__name">Kawal Studi</span>
+        <span class="brand__tag">Dikawal sampai lulus</span>
+      </div>
+    </div>
+
+    <div class="student-chip">
+      <div class="student-chip__avatar" id="chipAvatar">NP</div>
+      <div>
+        <p class="student-chip__name" id="chipName">—</p>
+        <p class="student-chip__meta" id="chipMeta">—</p>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="nav__item is-active" data-target="ringkasan">
+        <span class="nav__icon" data-icon="home"></span> Ringkasan
+      </button>
+      <button class="nav__item" data-target="kelas">
+        <span class="nav__icon" data-icon="grid"></span> Kelas Saya
+      </button>
+      <button class="nav__item" data-target="tren">
+        <span class="nav__icon" data-icon="chart"></span> Tren IP &amp; Simulasi
+      </button>
+      <button class="nav__item" data-target="profil">
+        <span class="nav__icon" data-icon="grid"></span> Profil &amp; Data
+      </button>
+      <button class="nav__item" data-target="chat">
+        <span class="nav__icon" data-icon="chat"></span> Ngobrol dengan Kalika
+        <span class="badge-ai">AI</span>
+      </button>
+    </nav>
+
+    <div class="sidebar__footer">
+      <p>Prototipe LIDM 2026 · Divisi ITDP</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="topbar__menu" id="menuToggle" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar__title" id="topbarTitle">Ringkasan</div>
+      <button class="topbar__kalika" id="openChatBtn">
+        <span class="twin-ring twin-ring--mini" aria-hidden="true">
+          <span class="twin-ring__arc twin-ring__arc--self"></span>
+          <span class="twin-ring__arc twin-ring__arc--twin"></span>
+        </span>
+        Curhat ke Kalika
+      </button>
+    </header>
+
+    <!-- ============ SECTION: RINGKASAN ============ -->
+    <section class="view is-active" id="view-ringkasan">
+      <div class="view__head">
+        <h1 class="greeting">Halo, <span id="greetName">—</span> <span class="wave">👋</span></h1>
+        <p class="subcopy">Ini kondisi akademikmu minggu ini — dikawal berdasarkan data dan profil risikomu.</p>
+      </div>
+
+      <!-- Konteks profil risiko (KIP-K / organisasi / bekerja) -->
+      <div class="context-ribbon" id="contextRibbon"></div>
+
+      <div class="hero-card">
+        <div class="hero-card__ring">
+          <div class="twin-ring twin-ring--hero" id="heroRing">
+            <div class="twin-ring__arc twin-ring__arc--self"></div>
+            <div class="twin-ring__arc twin-ring__arc--twin"></div>
+            <div class="twin-ring__core">
+              <span class="twin-ring__score" id="heroScore">0</span>
+              <span class="twin-ring__scoreLabel">/100</span>
+            </div>
+          </div>
+          <p class="hero-card__ringCaption"><span class="live-dot"></span>Skor Kesehatan Akademik</p>
+          <p class="hero-card__ringStatus" id="heroStatus">Menghitung…</p>
+          <p class="hero-card__updated" id="heroUpdated">Diperbarui otomatis</p>
+          <button class="link-btn score-explain__toggle" id="explainToggle" aria-controls="scoreExplain">Kenapa skor ini? ▾</button>
+        </div>
+
+        <div class="hero-card__stats">
+          <div class="stat">
+            <span class="stat__label">Rata-rata Kehadiran</span>
+            <span class="stat__value" id="statAttendance">–%</span>
+            <span class="stat__note">dari seluruh mata kuliah semester ini</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">IP Semester Berjalan</span>
+            <span class="stat__value" id="statIP">–</span>
+            <span class="stat__note" id="statIPDelta">dibanding semester lalu</span>
+          </div>
+          <div class="stat stat--risk">
+            <span class="stat__label">Mata Kuliah Perlu Perhatian</span>
+            <span class="stat__value" id="statRiskCount">–</span>
+            <span class="stat__note">segera cek tab Kelas Saya</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Explainability: breakdown skor (XAI) -->
+      <div class="panel score-explain" id="scoreExplain" hidden aria-live="polite"></div>
+
+      <!-- Panel Deteksi Dini -->
+      <div class="panel panel--warning" id="earlyWarnPanel" hidden>
+        <div class="panel__head">
+          <h2>⚠️ Peringatan Dini</h2>
+          <p class="panel__desc">Prediksi berbasis tren 4 minggu terakhir (regresi linear) dan ambang profil risikomu — supaya kamu bisa bertindak sebelum terlambat.</p>
+        </div>
+        <ul class="warn-list" id="earlyWarnList"></ul>
+      </div>
+
+      <div class="section-row">
+        <div class="section-row__head">
+          <h2>Kelas Saya</h2>
+          <button class="link-btn" data-target="kelas">Lihat semua →</button>
+        </div>
+        <div class="class-grid" id="classGridPreview"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel__head">
+            <h2>Tren IP per Semester</h2>
+          </div>
+          <div class="panel__body">
+            <svg id="ipChartMini" viewBox="0 0 480 200" class="ip-chart" aria-label="Grafik tren IP per semester"></svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h2>Rekomendasi Buat Kamu</h2>
+            <p class="panel__desc">Digenerate otomatis dari faktor terlemah tiap kelasmu dan konteks profil risikomu.</p>
+          </div>
+          <ul class="reco-list" id="recoList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION: KELAS SAYA ============ -->
+    <section class="view" id="view-kelas">
+      <div class="view__head">
+        <h1>Kelas Saya</h1>
+        <p class="subcopy">Detail kehadiran, tugas, dan status risiko tiap mata kuliah. Klik "Lihat tren &amp; alasan status" untuk melihat kenapa model memberi status tersebut.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="classSearch" class="toolbar__search" placeholder="Cari mata kuliah…" />
+        <div class="toolbar__filters" id="classFilterChips">
+          <button class="filter-chip is-active" data-status="semua">Semua</button>
+          <button class="filter-chip" data-status="risk">Risiko Tinggi</button>
+          <button class="filter-chip" data-status="warn">Perlu Perhatian</button>
+          <button class="filter-chip" data-status="good">Aman</button>
+        </div>
+      </div>
+
+      <p class="threshold-note">Status dihitung dari skor komposit berbobot (35% kehadiran · 25% tugas · 25% kuis · 15% tren): skor &lt; 65 = Risiko Tinggi, 65–79 = Perlu Perhatian, ≥ 80 = Aman.</p>
+
+      <div class="class-grid class-grid--full" id="classGridFull"></div>
+      <p class="empty-state" id="classEmptyState" hidden>Nggak ada mata kuliah yang cocok dengan pencarian/filter ini.</p>
+    </section>
+
+    <!-- ============ SECTION: TREN & SIMULASI ============ -->
+    <section class="view" id="view-tren">
+      <div class="view__head">
+        <h1>Tren IP &amp; Simulasi What-If</h1>
+        <p class="subcopy">Lihat perjalanan IP-mu (dengan garis ambang KIP kalau relevan), lalu simulasikan kalau nilai mata kuliah mana pun berubah.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h2>Perjalanan IP-mu</h2></div>
+        <div class="panel__body">
+          <svg id="ipChartFull" viewBox="0 0 700 260" class="ip-chart ip-chart--full" aria-label="Grafik tren IP per semester penuh"></svg>
+        </div>
+      </div>
+
+      <div class="panel panel--simulate">
+        <div class="panel__head">
+          <h2>Simulasi What-If</h2>
+          <p class="panel__desc">Pilih mata kuliah dan nilai barunya — proyeksi IP dihitung ulang dari bobot SKS sesungguhnya, lengkap dengan status keamanannya terhadap ambang KIP.</p>
+        </div>
+        <div class="simulate">
+          <label for="courseSelect" class="simulate__label">Mata kuliah yang disimulasikan:</label>
+          <select id="courseSelect" class="simulate__select"></select>
+
+          <label for="gradeSelect" class="simulate__label">Kalau nilai <span id="simCourseName">—</span> jadi:</label>
+          <select id="gradeSelect" class="simulate__select"></select>
+
+          <div class="simulate__result">
+            <div class="simulate__box">
+              <span class="simulate__boxLabel">IP Sekarang</span>
+              <span class="simulate__boxValue" id="simCurrent">–</span>
+            </div>
+            <div class="simulate__arrow">→</div>
+            <div class="simulate__box simulate__box--highlight">
+              <span class="simulate__boxLabel">Proyeksi IP</span>
+              <span class="simulate__boxValue" id="simProjected">–</span>
+            </div>
+          </div>
+          <p class="simulate__hint" id="simHint">Coba ganti mata kuliah atau nilainya di atas untuk melihat proyeksinya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION: PROFIL & DATA (database UI) ============ -->
+    <section class="view" id="view-profil">
+      <div class="view__head">
+        <h1>Profil &amp; Data</h1>
+        <p class="subcopy">Semua data di halaman ini tersimpan di <b>database lokal</b> perangkatmu (localStorage) — tidak dikirim ke server mana pun. Ubah profil risiko dan data kelas, seluruh model akan menghitung ulang otomatis.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h2>Profil Risiko</h2></div>
+        <form id="profileForm" class="profile-form">
+          <div class="pf-grid">
+            <label>Nama<input type="text" id="fName" /></label>
+            <label>Program Studi<input type="text" id="fProdi" /></label>
+            <label>Semester<input type="number" id="fSemester" min="1" max="14" /></label>
+          </div>
+
+          <p class="pf-section">Kelompok risiko (boleh lebih dari satu):</p>
+          <div class="pf-groups">
+            <label class="pf-check"><input type="checkbox" id="g-kip" /> <b>Penerima KIP-Kuliah</b><span>wajib menjaga IP di atas ambang minimum</span></label>
+            <label class="pf-check"><input type="checkbox" id="g-organisasi" /> <b>Aktivis Organisasi (BEM/UKM)</b><span>beban kegiatan berisiko menggerus waktu belajar</span></label>
+            <label class="pf-check"><input type="checkbox" id="g-kerja" /> <b>Kuliah Sambil Bekerja</b><span>jam kerja mengurangi fleksibilitas jadwal</span></label>
+          </div>
+
+          <div class="pf-grid">
+            <label id="fKipMinWrap">Ambang IP minimum KIP <small>(sesuaikan ketentuan PT)</small><input type="number" id="fKipMin" step="0.05" min="1" max="4" /></label>
+            <label>Jam organisasi / minggu<input type="number" id="fJamOrg" min="0" max="80" /></label>
+            <label>Jam kerja / minggu<input type="number" id="fJamKerja" min="0" max="80" /></label>
+          </div>
+
+          <button type="submit" class="pf-save">Simpan Profil</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Data Kelas</h2>
+          <p class="panel__desc">Ubah angka lalu tekan Enter/klik di luar — tersimpan otomatis. "Catat minggu baru" menambahkan kehadiran saat ini sebagai titik tren mingguan (dipakai model proyeksi).</p>
+        </div>
+        <div id="classEditor" class="class-editor"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h2>Kelola Database</h2></div>
+        <div class="db-tools">
+          <button type="button" id="btnExport">⬇ Ekspor JSON</button>
+          <label class="db-import">⬆ Impor JSON<input type="file" id="fileImport" accept="application/json" hidden /></label>
+          <button type="button" id="btnReset" class="db-reset">↺ Reset ke data contoh</button>
+        </div>
+        <p class="db-note">Prototipe menggunakan database lokal (privacy by design). Roadmap tahap final: sinkronisasi dengan SIAKAD kampus / basis data terpusat.</p>
+      </div>
+    </section>
+
+    <!-- ============ SECTION: CHAT / KALIKA ============ -->
+    <section class="view" id="view-chat">
+      <div class="chat-shell">
+        <div class="chat-header">
+          <div class="twin-ring twin-ring--mini" aria-hidden="true">
+            <span class="twin-ring__arc twin-ring__arc--self"></span>
+            <span class="twin-ring__arc twin-ring__arc--twin"></span>
+          </div>
+          <div>
+            <p class="chat-header__name">Kalika</p>
+            <p class="chat-header__status">Asisten personal Kawal Studi · siap dengerin</p>
+          </div>
+        </div>
+
+        <div class="chat-window" id="chatWindow"></div>
+
+        <div class="chat-quickreplies" id="chatQuickReplies"></div>
+
+        <form class="chat-inputbar" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ketik ceritamu di sini…" autocomplete="off" />
+          <button type="submit" aria-label="Kirim">Kirim</button>
+        </form>
+        <p class="chat-disclaimer">
+          Kalika adalah asisten AI prototipe untuk membantu refleksi belajar, bukan pengganti konseling profesional.
+          Kalau kamu butuh dukungan lebih lanjut, hubungi Layanan Konseling Mahasiswa di kampusmu.
+          Seluruh data pada prototipe ini adalah data contoh dan diproses sepenuhnya di perangkatmu.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Onboarding pertama kali: pilih profil risiko -->
+<div class="modal" id="onboardModal" hidden>
+  <div class="modal__box">
+    <h2>Selamat datang di Kawal Studi 👋</h2>
+    <p>Supaya pendampingannya tepat sasaran, pilih dulu kondisi yang paling menggambarkan kamu (boleh lebih dari satu):</p>
+    <label class="pf-check"><input type="checkbox" id="ob-kip" checked /> <b>Penerima KIP-Kuliah</b><span>aku bantu pantau margin IP-mu terhadap ambang KIP</span></label>
+    <label class="pf-check"><input type="checkbox" id="ob-organisasi" checked /> <b>Aktivis Organisasi (BEM/UKM)</b><span>aku perhitungkan beban kegiatanmu</span></label>
+    <label class="pf-check"><input type="checkbox" id="ob-kerja" /> <b>Kuliah Sambil Bekerja</b><span>aku perhitungkan jam kerjamu</span></label>
+    <div class="modal__actions">
+      <button type="button" id="onboardSkip" class="modal__skip">Nanti saja</button>
+      <button type="button" id="onboardGo" class="modal__go">Mulai Dikawal →</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="db.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
